@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation: HEYYYAAAA 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg,#ffe0eb,#f5dfff,#fff0f5);
+  color: #75445f;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  opacity: .7;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(92%,480px);
+  margin: 35px auto;
+}
+
+.card {
+  background: rgba(255,255,255,.88);
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 30px 23px;
+  box-shadow: 0 12px 40px #d98caf45;
+  margin-bottom: 18px;
+}
+
+h1 {
+  color: #dc77a1;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+h2 { color: #d77fa4; }
+
+p { line-height: 1.7; }
+
+button {
+  font-family: inherit;
+  background: #e994b6;
+  color: white;
+  border: none;
+  padding: 13px 19px;
+  margin: 6px;
+  border-radius: 25px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 4px 10px #d98caf30;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #d879a0;
+}
+
+.secondary {
+  background: #f4d4e4;
+  color: #a6547b;
+}
+
+.big { font-size: 52px; }
+
+.hidden { display: none; }
+
+.bar {
+  height: 16px;
+  background: #f5d9e6;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#ed9abd,#c98ce5);
+  transition: 1s;
+  border-radius: 20px;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #68435a88;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popupbox {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 350px;
+  width: 100%;
+  animation: pop .3s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.meter {
+  font-size: 35px;
+  letter-spacing: 3px;
+}
+
+footer {
+  font-size: 12px;
+  color: #b47d9a;
+  padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <section class="card" id="intro">
+    <div class="big">💗</div>
+    <h1>WAIT DON'T CLOSE THE WEBSITE.</h1>
+    <h2>we have a friendship emergency.</h2>
+    <p>
+      this is very important i stayed up so many nights for this
+    </p>
+    <p>
+      a certain someone (me) has something to say...
+    </p>
+    <button onclick="start()">OPEN THE FILE CAREFULLY </button>
+    <p style="font-size:12px">⚠️ contains extreme levels of embarrassment.</p>
+  </section>
+
+  <!-- MAIN -->
+  <section class="card hidden" id="main">
+    <div class="big">🥹</div>
+    <h1>OPERATION: SAVE OUR FRIENDSHIP</h1>
+    <p>mission status: currently a little embarrassing.</p>
+    <hr style="border:1px solid #f8dfeb">
+    <h2>okay, jokes aside...</h2>
+    <p>
+      i genuinely want to say im sorry
+      i know things haven't been the best between us
+      and i hate that things turned out this way.
+    </p>
+    <p>
+      i never wanted to hurt you.
+      i miss our friendship, our random conversations,
+      our jokes and all the stupid things we used to do.
+    </p>
+    <p>
+      i'm not perfect, clearly 😭 (correction: i was not perfect but now i am)
+      but I really do care about you and I want to make things better.
+    </p>
+    <button onclick="letter()">READ YOUR OFFICIAL APOLOGY 💌</button>
+    <button class="secondary" onclick="funny()">PRESS FOR A RANDOM MESSAGE 🎲</button>
+  </section>
+
+  <!-- FRIENDSHIP METER -->
+  <section class="card hidden" id="meter">
+    <h2>📊 FRIENDSHIP REPAIR DEPARTMENT</h2>
+    <p>our highly professional friendship repair system:</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <h2 id="percent">0%</h2>
+    <p id="status">waiting for a miracle...</p>
+    <button onclick="repair()">REPAIR FRIENDSHIP 🛠️</button>
+  </section>
+
+  <!-- RANDOM BUTTONS -->
+  <section class="card hidden" id="fun">
+    <h2>🎰 THE RANDOM BUTTON MACHINE</h2>
+    <p>click a button. don't ask questions.</p>
+    <button onclick="randomMessage()">GIVE ME A MESSAGE</button>
+    <button class="secondary" onclick="compliment()">COMPLIMENT ME </button>
+    <button class="secondary" onclick="drama()">CREATE DRAMA </button>
+    <p id="randomResult" style="font-weight:900;color:#d77fa4"></p>
+  </section>
+
+  <!-- FINAL QUESTION -->
+  <section class="card hidden" id="final">
+    <div class="big">😊💗🫰</div>
+    <h1>ONE LAST QUESTION...</h1>
+    <h2>can we try being friends again?</h2>
+    <p>
+      no pressure to answer immediately.
+      i just wanted you to know that I really hope we can.
+    </p>
+    <button onclick="yes()">YESSS 💗</button>
+    <button class="secondary" onclick="maybe()">I NEED A LITTLE TIME 🥺</button>
+    <p id="answer"></p>
+  </section>
+
+  <footer>
+    made with love, embarrassment and approximately 47 apologies 💗
+  </footer>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popupbox">
+    <div class="big" id="popEmoji">💌</div>
+    <h2 id="popTitle">A VERY IMPORTANT MESSAGE</h2>
+    <p id="popText"></p>
+    <button onclick="closePopup()">OKAY 💗</button>
+  </div>
+</div>
+
+<script>
+let progress = 0;
+
+function start() {
+  document.getElementById('intro').classList.add('hidden');
+  ['main','meter','fun','final'].forEach(id => {
+    document.getElementById(id).classList.remove('hidden');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showPopup(emoji,title,text) {
+  document.getElementById('popEmoji').innerText = emoji;
+  document.getElementById('popTitle').innerText = title;
+  document.getElementById('popText').innerText = text;
+  document.getElementById('popup').style.display = 'flex';
+}
+
+function closePopup() {
+  document.getElementById('popup').style.display = 'none';
+}
+
+function letter() {
+  showPopup('💗','OFFICIAL APOLOGY LETTER',
+  'dear yumni, i am genuinely sorry. you mean a lot to me and i wish i could rewind things and handle them better. i miss being friends. i hope we can work things out, one step at a time. signed: sarah.');
+}
+
+const messages = [
+  "breaking news: local person misses their friend. more at 9.",
+  "i would like to formally apologise for my stupid behaviour.",
+  "friendship customer support is currently begging you to stay.",
+  "this apology has been approved by 17 imaginary professionals.",
+  "i miss our friendship more than i miss buldak. AND THAT'S A LOT.",
+  "someone is ready to be less funnier so you feel like the funniest in the room.",
+  "you're actually really important to me. just thought you should know.",
+  "can we go back to waiting so unpatiently for billies album to come out together?"
+];
+
+function randomMessage() {
+  const m = messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById('randomResult').innerText = m;
+}
+
+function funny() {
+  randomMessage();
+  document.getElementById('fun').scrollIntoView({behavior:'smooth'});
+}
+
+function compliment() {
+  const c = [
+    "you're very funny",
+    "10/10 human. would recommend. ⭐",
+    "your existence is a pretty cool thing. 💗",
+    "unfortunately, you're stuck being iconic.",
+    "you're one of the best people i met. no refunds."
+  ];
+  document.getElementById('randomResult').innerText =
+    c[Math.floor(Math.random()*c.length)];
+}
+
+function drama() {
+  showPopup('🚨','FRIENDSHIP EMERGENCY',
+  'THE FRIENDSHIP DEPARTMENT HAS REPORTED A SEVERE SHORTAGE OF YOUR JOKES. PLEASE RETURN WHENEVER YOU FEEL READY.');
+}
+
+function repair() {
+  progress = Math.min(progress+20,100);
+  document.getElementById('fill').style.width = progress+'%';
+  document.getElementById('percent').innerText = progress+'%';
+
+  const statuses = [
+    'system booting... 🤖',
+    'sending virtual hugs... 💗',
+    'installing better communication... 🛠️',
+    'friendship vibes detected... ✨',
+    'hope is looking pretty good!! 🥹'
+  ];
+
+  document.getElementById('status').innerText =
+    progress === 100
+    ? 'SYSTEM UPDATE: friendship deserves another chance! 💗'
+    : statuses[Math.floor(progress/20)-1];
+}
+
+function yes() {
+  showPopup('🥹💗','YOU HAVE NO IDEA HOW HAPPY THIS MAKES ME',
+  'THANK YOUUU. i promise to try my best to make things better. here is to more laughs, memories and friendship!!');
+  document.getElementById('answer').innerText =
+    'friendship restart requested successfully 💗';
+  confetti();
+}
+
+function maybe() {
+  showPopup('🌷','THAT IS OKAY',
+  'take all the time you need. i respect that. i just wanted to say sorry and let you know I care.');
+  document.getElementById('answer').innerText =
+    'no pressure. take your time. 💗';
+}
+
+function confetti() {
+  for(let i=0;i<45;i++) {
+    let el=document.createElement('div');
+    el.innerText=['💗','✨','💕','🌸','💖'][Math.floor(Math.random()*5)];
+    el.style.position='fixed';
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-30px';
+    el.style.fontSize=(18+Math.random()*20)+'px';
+    el.style.zIndex=20;
+    document.body.appendChild(el);
+    el.animate([
+      {transform:'translateY(0) rotate(0deg)',opacity:1},
+      {transform:'translateY(110vh) rotate(500deg)',opacity:0}
+    ],{duration:2000+Math.random()*2000});
+    setTimeout(()=>el.remove(),4500);
+  }
+}
+
+// Floating hearts
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='floating';
+  h.innerText=['💗','💕','✨','🌸','💖'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(15+Math.random()*20)+'px';
+  h.style.animationDuration=(5+Math.random()*6)+'s';
+  document.getElementById('hearts').appendChild(h);
+  setTimeout(()=>h.remove(),11000);
+},500);
+</script>
+
+</body>
+</html>
